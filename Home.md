@@ -1,3 +1,3 @@
 Welcome to the Bagel.js wiki!
 
-[Getting started](Getting started)
+[Getting started](gettingStarted)
