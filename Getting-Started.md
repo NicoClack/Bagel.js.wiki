@@ -49,9 +49,9 @@ It now needs some HTML but most of the time this will be fine for Bagel.js proje
 
 Each bit with the pipe characters ("|") should be or must be filled in as described by them. If you don't want to fill in an optional one, delete that line, the line before and the line after it. You should also delete the new lines between the line above and below if you're filling it in.
 
-Key point: an src is a relative path. Think of it as which folders you have to click on in order to get to the file and, in the case of the index.html file, starting at the root directory. Most of the time, the code src will be "assets/scripts/bagel.min.js". "../" can also be used to move back a directory but it won't allow you to access a file outside the root directory.
+_**Key point**: an src is a relative path. Think of it as which folders you have to click on in order to get to the file and, in the case of the index.html file, starting at the root directory. Most of the time, the code src will be "assets/scripts/bagel.min.js". "../" can also be used to move back a directory but it won't allow you to access a file outside the root directory._
 
-Key point: quotation marks are used both in JavaScript and HTML (also css). You can use either double or single quotes, just make sure to end with the same one as what you started with. Apostrophes are the same character as a single quote so they can sometimes mess up your strings of text. You can also put a backslash "\" before a quotation mark to stop the browser from ending your string. (this is called escaping). Everything you need to fill out in this template is a string and quotation marks are already provided.
+**_Key point**: quotation marks are used both in JavaScript and HTML (also css). You can use either double or single quotes, just make sure to end with the same one as what you started with. Apostrophes are the same character as a single quote so they can sometimes mess up your strings of text. You can also put a backslash "\" before a quotation mark to stop the browser from ending your string. (this is called escaping). Everything you need to fill out in this template is a string and quotation marks are already provided._
 
 If you refresh your page once you've saved the file. It should now be completely blank. Your title will show up on the tab though if you chose to fill it in.
 
@@ -61,15 +61,15 @@ Finally, to make something appear on the screen, find an image online (there are
 
 You now need to tell Bagel.js to use the file. To do this, you need to make a game. You can have multiple games on the same page if you like. This is done using `Bagel.init();` If you replace the bit of code near the bottom of your index.html file where it says "// This is where your code will go" with that and you save and refresh, still nothing will happen. Open the console however, either by using your browser's shortcut or right clicking on the page, choosing "Inspect" or "Inspect Element" and clicking on "Console" on the window that came up. There should be an error.
 
-Key point: Bagel.js usually gives helpful errors. If you can't be bothered to read the documentation, putting something invalid in will usually provide some help.
+_**Key point**: Bagel.js usually gives helpful errors. If you can't be bothered to read the documentation, putting something invalid in will usually provide some help._
 
-Key point: "Bagel" is the prefix for most of Bagel.js' functions. (games also have functions as well as sprites)
+_**Key point**: "Bagel" is the prefix for most of Bagel.js' functions. (games also have functions as well as sprites)_
 
 If you look at the error, you should see the problem: you're supposed to provide an object instead of not providing anything as an argument. If you put "{}" between the brackets and reload, there should be a different error.
 
-Key point: the things between the brackets of a function are the arguments, these are separated by commas. e.g `console.log("Hello world!");` provides console.log with one argument: the string "Hello world!". If you run this by putting it in your code or by putting it into the console and pressing enter, you'll see that string in the console. This is useful for debugging (fixing problems in your code).
+_**Key point**: the things between the brackets of a function are the arguments, these are separated by commas. e.g `console.log("Hello world!");` provides console.log with one argument: the string "Hello world!". If you run this by putting it in your code or by putting it into the console and pressing enter, you'll see that string in the console. This is useful for debugging (fixing problems in your code)._
 
-Key point: "{}" is an empty object. An object is essentially the same thing as a dictionary (objects are a bit more general apparently), and a dictionary is a good way to think of them. A dictionary contains words (which are known as keys in programming) and each word has some information about it. Objects in JavaScript are defined using JSON but they can also contain JavaScript. For example, a simple object looks like this:
+_**Key point**: "{}" is an empty object. An object is essentially the same thing as a dictionary (objects are a bit more general apparently), and a dictionary is a good way to think of them. A dictionary contains words (which are known as keys in programming) and each word has some information about it. Objects in JavaScript are defined using JSON but they can also contain JavaScript. For example, a simple object looks like this:_
 ```
 {
     foo: 42
@@ -116,4 +116,4 @@ Bagel.init({
 });
 ```
 
-Note: if you're making a bigger project, it's a good idea to put your JavaScript in a separate file to the index.html file to make things clearer. You can do this by making a file with a ".js" ending in "assets/scripts/". "main.js" or "index.js" is a good name. You can then link it in the HTML in the same way as Bagel.js is imported. Just copy that line and change the src to the src of your main file.
+_**Note**: if you're making a bigger project, it's a good idea to put your JavaScript in a separate file to the index.html file to make things clearer. You can do this by making a file with a ".js" ending in "assets/scripts/". "main.js" or "index.js" is a good name. You can then link it in the HTML in the same way as Bagel.js is imported. Just copy that line and change the src to the src of your main file._
