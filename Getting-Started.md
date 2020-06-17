@@ -51,7 +51,7 @@ Each bit with the pipe characters ("|") should be or must be filled in as descri
 
 _**Key point**: an src is a relative path. Think of it as which folders you have to click on in order to get to the file and, in the case of the index.html file, starting at the root directory. Most of the time, the code src will be "assets/scripts/bagel.min.js". "../" can also be used to move back a directory but it won't allow you to access a file outside the root directory._
 
-**_Key point**: quotation marks are used both in JavaScript and HTML (also css). You can use either double or single quotes, just make sure to end with the same one as what you started with. Apostrophes are the same character as a single quote so they can sometimes mess up your strings of text. You can also put a backslash "\" before a quotation mark to stop the browser from ending your string. (this is called escaping). Everything you need to fill out in this template is a string and quotation marks are already provided._
+_**Key point**: quotation marks are used both in JavaScript and HTML (also css). You can use either double or single quotes, just make sure to end with the same one as what you started with. Apostrophes are the same character as a single quote so they can sometimes mess up your strings of text. You can also put a backslash "\" before a quotation mark to stop the browser from ending your string. (this is called escaping). Everything you need to fill out in this template is a string and quotation marks are already provided._
 
 If you refresh your page once you've saved the file. It should now be completely blank. Your title will show up on the tab though if you chose to fill it in.
 
