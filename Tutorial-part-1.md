@@ -183,6 +183,6 @@ let game = Bagel.init({
 
 # Summary
 
-There was a lot in this first tutorial. Hopefully it wasn't too much. Don't worry though because it gets much simpler later once you know your objects and arrays properly. [https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-2][Part 2] is also much shorter as making the image rotate doesn't take much more code.
+There was a lot in this first tutorial. Hopefully it wasn't too much. Don't worry though because it gets much simpler later once you know your objects and arrays properly. [https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-2](Part 2) is also much shorter as making the image rotate doesn't take much more code.
 
 _**Note**: if you're making a bigger project, it's a good idea to put your JavaScript in a separate file to the index.html file to make things clearer. You can do this by making a file with a ".js" ending in "assets/scripts/". "main.js" or "index.js" is a good name. You can then link it in the HTML in the same way as Bagel.js is imported. Just copy that line and change the src to the src of your main file._
