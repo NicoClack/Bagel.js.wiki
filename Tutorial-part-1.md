@@ -97,11 +97,11 @@ Bagel.init({
 });
 ```
 
-_**Key point**: numbers don't go in quotes. Only strings do. There's also a difference between "42" and 42. The first is a string and the second is a number, although JavaScript will sometimes convert them for you.
+_**Key point**: numbers don't go in quotes. Only strings do. There's also a difference between "42" and 42. The first is a string and the second is a number, although JavaScript will sometimes convert them for you._
 
 So, to finish up part 1, we need to create a sprite. Sprites are really important in Bagel.js as they're a simple way to display images. They (along with most things) are created in the "game" argument (although there's also another, more complicated way which I won't mention yet). If you want to be able to see the sprite, it needs an image. Images can be added in Game.game.assets.imgs. So create an object with the key "game". In the object, you can then put another object called "assets" and one more in that object called "imgs". It should be an array, which are made using an opening and closing square bracket, a bit like objects.
 
-_**Key point**: Arrays can also be called lists (there's some slight differences between the two though). They contain items in an order. These items can be anything, including other arrays. Having arrays within arrays is called nesting. Square brackets are used to make arrays.
+_**Key point**: Arrays can also be called lists (there's some slight differences between the two though). They contain items in an order. These items can be anything, including other arrays. Having arrays within arrays is called nesting. Square brackets are used to make arrays._
 
 Your code should look like this:
 
