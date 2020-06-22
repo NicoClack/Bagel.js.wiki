@@ -76,7 +76,7 @@ _**Key point**: "{}" is an empty object. An object is essentially the same thing
 }
 ```
 
-Where the item "foo" of the object is 42. Having newlines and indentation is optional but makes your code much clearer. Here's a second example:
+Where the item "foo" of the object is 42. Having newlines and indentation is optional but makes your code much clearer. (you can use tabs or spaces, just be consistent) Here's a second example:
 ```
 {
     foo: 42,
@@ -84,16 +84,81 @@ Where the item "foo" of the object is 42. Having newlines and indentation is opt
 }
 ```
 
-Anyway, the game needs an id. This allows you to target it, although most of the time the game variable is used. "Game" will work just fine. If you add that by putting 'id: "Game"' within the "{}" then you'll get yet another different error! The "state" argument is the only other required argument but the "game" argument is where most things are in so it's quite important. If you replace your JavaScript with this template (in the same way as before), you should get something onscreen:
+Anyway, the game needs an id. This allows you to target it, although most of the time the game variable is used. "Game" will work just fine. If you add that by putting 'id: "Game"' within the "{}" then you'll get yet another different error! As Bagel.js says in the error, there are 3 more required arguments: "state", "width" and "height". State is used for dividing the game up into separate states, e.g the menu and the game itself. Width is the width of the coordinate space but isn't the resolution Bagel.js renders at (you don't need to worry about this) and the same goes for height. If you set the state to "game", the width to 800 (this is a number so it doesn't go in quotes) and the height to 450. Then save and reload and there's nothing. But there's also no error!
+
+**The code**:
+
 ```
 Bagel.init({
+    id: "Game",
+    width: 800,
+    height: 450,
+    state: "game"
+});
+```
+
+_**Key point**: numbers don't go in quotes. Only strings do. There's also a difference between "42" and 42. The first is a string and the second is a number, although JavaScript will sometimes convert them for you.
+
+So, to finish up part 1, we need to create a sprite. Sprites are really important in Bagel.js as they're a simple way to display images. They (along with most things) are created in the "game" argument (although there's also another, more complicated way which I won't mention yet). If you want to be able to see the sprite, it needs an image. Images can be added in Game.game.assets.imgs. So create an object with the key "game". In the object, you can then put another object called "assets" and one more in that object called "imgs". It should be an array, which are made using an opening and closing square bracket, a bit like objects.
+
+_**Key point**: Arrays can also be called lists (there's some slight differences between the two though). They contain items in an order. These items can be anything, including other arrays. Having arrays within arrays is called nesting. Square brackets are used to make arrays.
+
+Your code should look like this:
+
+```
+Bagel.init({
+    id: "Game",
+    width: 800,
+    height: 450,
+    game: {
+        assets: {
+            imgs: []
+        }
+    },
+    state: "game"
+});
+```
+
+Now we need to make an asset. It's going to be an image so it goes inside the square brackets (in Game.game.assets.imgs). Different assets sometimes take different arguments but every asset needs at least an "id" and a "src" (images only need these actually). "id" is short for identification, because that's what they do, they let you identify a particular asset so you can use it. They can also be considered a name but each id can only be used once (it has to be unique).
+
+Assets are an object so that's the curly brackets "{}" again. Put a new line in between them to keep things tidy. Then give it an id and an src. Set the id to something related to what the image is (generally in programming you avoid spaces in ids so use underscores or camel case (itLooksLikeThis)). The src is then the src of the image file that you created earlier.
+
+Looks something like this, (your id and src may be different though):
+
+```
+Bagel.init({
+    id: "Game",
+    width: 800,
+    height: 450,
+    game: {
+        assets: {
+            imgs: [
+                {
+                    id: "Bagel",
+                    src: "assets/imgs/bagel.png"
+                }
+            ]
+        }
+    },
+    state: "game"
+});
+```
+
+Now you've got an asset, you can create a sprite that uses it. They're created in Game.game.sprites. It's an array so "[]", then put a new line in between them and create an object in the array ("{}"). Give it an id and set the "img" argument to the id of the image you just added. If you save and reload, it should still just be a blank screen. If you put "let game = " before Bagel.init (on the same line) and save and reload. If you put "game.game.sprites[0]" you should get an object displayed in the console, that means the sprite exists. So what's going on? Why isn't it visible? The answer is game states. If a sprite doesn't have an init script for the current game state, it will hide as it means it's inactive in that state. This can be fixed by creating an init script.
+
+In the sprite, add an object called "scripts" with a property called "init" which is an array. Create an object in that with code being set to "null" (not a string so no quotation marks, in JavaScript it means there's no data for something). "stateToRun" should then be set to the initial game state (in Game.state). This means the script will run when the game starts but it won't run any JavaScript because the code is set to null. It will however, show the sprite, which is what we want. Do one last save and reload for part 1 and if you've done everything right, you should see your image in the centre of the screen.
+
+**Completed code**:
+
+```
+let game = Bagel.init({
     id: "Game",
     game: {
         assets: {
             imgs: [
                 {
                     id: "Bagel",
-                    src: "../assets/imgs/bagel.png"
+                    src: "assets/imgs/bagel.png"
                 }
             ]
         },
@@ -115,5 +180,9 @@ Bagel.init({
     state: "game"
 });
 ```
+
+# Summary
+
+There was a lot in this first tutorial. Hopefully it wasn't too much. Don't worry though because it gets much simpler later once you know your objects and arrays properly. (Part 2)[] is also much shorter as making the image rotate doesn't take much more code.
 
 _**Note**: if you're making a bigger project, it's a good idea to put your JavaScript in a separate file to the index.html file to make things clearer. You can do this by making a file with a ".js" ending in "assets/scripts/". "main.js" or "index.js" is a good name. You can then link it in the HTML in the same way as Bagel.js is imported. Just copy that line and change the src to the src of your main file._
