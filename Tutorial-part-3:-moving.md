@@ -1,4 +1,4 @@
-As we covered in the last tutorial, sprites have a "angle" property which allows you to rotate it. Sprites also have (among other properties) an "x and a "y" property. These define its position on the canvas. The Bagel.js coordinate space looks like this:
+As we covered in the last tutorial, sprites have a "angle" property which allows you to rotate it. Sprites also have (among other properties) an "x and a "y" property. These define its position on the canvas. The Bagel.js coordinate space looks like this: <br>
 ![Coordinate diagram](https://miro.medium.com/max/1668/1*o1I8eC5nQdyuAABzJYg3iQ.png)
 <br>
 Credit: https://medium.com/over-engineering/getting-started-with-drawing-on-the-android-canvas-621cf512f4c7
@@ -10,8 +10,6 @@ The x and y coordinates use the centre of the image so the centre of the image w
 Anyway, if you set the "x" and "y" property of the sprite to "centred", either by setting it in the JSON or typing "game.game.sprites[0].x = "centred";" into the console, where "game" is your game object and the 0 means the first sprite created. You should notice nothing happens, that's because when you don't specify an optional argument in Bagel.js, it defaults to a value. In this case, it defaults to "centred". You might have noticed though how if you type "game.game.sprites[0].x;" into the console, it doesn't return "centred", it returns a number, specifically half of its corresponding game dimension. Some sprite properties do this in Bagel.js, but don't worry, it'll always be a number when you try to access it.
 
 So, try setting the x and y values to different numbers and watch the sprite move around the screen. You can also change the values in the script to create some animation. Try leaving the x alone, setting the y to 0 and then putting "me.y++;" in your "main" sprite script, where "me" is the first argument provided again.
-
-[Part 4](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-4/)
 
 Code:
 ```
@@ -56,3 +54,5 @@ Bagel.init({
     state: "game"
 });
 ```
+
+[Part 4](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-4/)
