@@ -9,4 +9,4 @@ The actual code itself is really simple. It's just "me.angle++;", where "me" is 
 _**Key point**: Semicolons go on the end of most lines. They help the browser understand the code a bit. How often you use them sometimes varies from person to person but my rule is put a semicolon there if when you remove the new line in between that line and the next line and it doesn't run, it needs a semicolon._
 _**Tip:**: You can also increase variables by using this template: "<variableName> += <amount>;"_
 
-And, that's it. Simple right? [Part 3](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-3)'s also quite easy.
+And, that's it. Simple right? [Part 3](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-3:-moving)'s also quite easy.
