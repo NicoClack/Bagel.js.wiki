@@ -55,4 +55,4 @@ Bagel.init({
 });
 ```
 
-[Part 4](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-4/)
+[Part 4](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-4:-bouncing-bagel)
