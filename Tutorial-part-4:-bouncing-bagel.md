@@ -42,12 +42,16 @@ As we covered in the previous parts of this tutorial, sprites have properties th
 So, a "local" variable will probably work best for this case as it'll be shorter to access and won't last until the next time the script runs as the sprite dimensions might have changed by then.
 
 `Sprite.width / 2` and `Sprite.height / 2` are both used twice in the collision check, so they can be abbreviated to make the code a little clearer (even if it makes the code slightly longer). You can use either "let" or "const" for this, but "const" would probably make more sense as the sprite width and height won't be changing in this script anyway. So the variable code looks like this:
+<br>
 ```
 let hWidth = Sprite.width / 2;
 let hHeight = Sprite.height / 2;
-``` The "h" bit means half, this is just to save a few characters but you could rename them to say half if you like (just make sure you change all of the instances in the detection code) <br>
+```
+The "h" bit means half, this is just to save a few characters but you could rename them to say half if you like (just make sure you change all of the instances in the detection code) <br>
 Then the detection code looks like this:
-```Sprite.x - hWidth <= 0 || Sprite.x + hWidth >= Game.width || Sprite.y - hHeight <= 0 || Sprite.y + hHeight >= Game.height```
+```
+Sprite.x - hWidth <= 0 || Sprite.x + hWidth >= Game.width || Sprite.y - hHeight <= 0 || Sprite.y + hHeight >= Game.height
+```
 
 Now this code can go into an "if" statement. Their syntax looks like this: `if (<condition>) {<code to run if the condition's true>}` (it can also be followed by `else {<code>}` to run some code when the condition is false). The last thing needed for this code to work in a script is just to check that the code matches the argument names of the script. For the game, you can either add the game argument to the script (e.g by setting the function to `(me, game) => {<leave your code in here>}` or you can access the global game object. (this tutorial's called it "game").
 
