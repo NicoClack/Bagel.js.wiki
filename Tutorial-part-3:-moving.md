@@ -11,6 +11,8 @@ Anyway, if you set the "x" and "y" property of the sprite to "centred", either b
 
 So, try setting the x and y values to different numbers and watch the sprite move around the screen. You can also change the values in the script to create some animation. Try leaving the x alone, setting the y to 0 and then putting "me.y++;" in your "main" sprite script, where "me" is the first argument provided again.
 
+[Part 4](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-4:-bouncing-bagel)
+
 Code:
 ```
 Bagel.init({
@@ -54,5 +56,3 @@ Bagel.init({
     state: "game"
 });
 ```
-
-[Part 4](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-4:-bouncing-bagel)
