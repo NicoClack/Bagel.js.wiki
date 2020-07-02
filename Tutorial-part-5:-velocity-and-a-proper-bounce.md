@@ -149,3 +149,105 @@ me.vars.yVel *= 0.95;
 This goes after the while loop.
 
 If you've done everything correctly, it should bounce off the sides of the screen. But it stops fairly quickly. In the [next part](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-6) we'll add some input so you can drag it. It's less complicated than this part, I promise!
+
+Code:
+```
+let game = Bagel.init({
+    id: "Game",
+    width: 800,
+    height: 450,
+    game: {
+        assets: {
+            imgs: [
+                {
+                    id: "Bagel",
+                    src: "assets/imgs/bagel.png"
+                }
+            ]
+        },
+        sprites: [
+            {
+                id: "Bagel",
+                img: "Bagel",
+                scripts: {
+                    init: [
+                        {
+                            code: null,
+                            stateToRun: "game"
+                        }
+                    ],
+                    main: [
+                        {
+                            code: me => {
+                                const gravity = 1;
+                                const bounce = -0.9;
+                                const bounceCancel = 0.2;
+                                
+                                let xMove = me.vars.xVel;
+                                let yMove = me.vars.yVel;
+                                let i = 0; // Used for gravity
+                                while (xMove != 0 || yMove != 0) {
+                                    if (i < gravity) {
+                                        if (! me.vars.detectY(me)) {
+                                            i++;
+                                            yMove++;
+                                            me.vars.yVel++;
+                                        }
+                                    }
+                                    let oldX = me.x;
+                                    let move;
+                                    if (xMove > 0) move = Math.min(xMove, 1);
+                                    else move = Math.max(xMove, -1);
+
+                                    me.x += move;
+                                    xMove -= move;
+                                    if (me.vars.detectX(me)) {
+                                        xMove *= bounce;
+                                        me.vars.xVel *= bounce;
+                                        me.x = oldX;
+                                        if (Math.abs(me.vars.xVel) < bounceCancel) {
+                                            me.vars.xVel = 0;
+                                        }
+                                    }
+
+                                    let oldY = me.y;
+                                    if (yMove > 0) move = Math.min(yMove, 1);
+                                    else move = Math.max(yMove, -1);
+                                    me.y += move;
+                                    yMove -= move;
+                                    if (me.vars.detectY(me)) {
+                                        yMove *= bounce;
+                                        me.vars.yVel *= bounce;
+                                        me.y = oldY;
+                                        if (Math.abs(me.vars.yVel) < bounceCancel) {
+                                            me.vars.yVel = 0;
+                                        }
+                                    }
+                                    i++;
+                                }
+
+                                me.vars.xVel *= 0.95;
+                                me.vars.yVel *= 0.95;
+                            },
+                            stateToRun: "game"
+                        }
+                    ]
+                },
+                vars: {
+                    xVel: 60,
+                    yVel: 0,
+                    detectX: me => {
+                        let hWidth = me.width / 2;
+                        return me.x - hWidth <= 0 || me.x + hWidth >= game.width;
+                    },
+                    detectY: me => {
+                        let hHeight = me.height / 2;
+                        return me.y - hHeight <= 0 || me.y + hHeight >= game.height;
+                    }
+                }
+            }
+        ]
+    },
+    state: "game"
+});
+``` 
