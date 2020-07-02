@@ -34,7 +34,7 @@ let xMove = me.vars.xVel;
 let yMove = me.vars.yVel;
 ```
 
-"i" is going to be used to keep track of how much of the gravity's been processed so far. So it should start at 0 because none of it's been processed yet. That's: `let i = 0;`
+"i" is going to be used to keep track of how much of the gravity's been processed so far. So it should start at 0 because none of it's been processed yet. That's: `let i = 0;`.
 
 Next we need a while loop, the xMove and yMove variables are going to be reduced as the movement is processed so the loop should stop once both of them. So that's:
 ```
