@@ -1,7 +1,7 @@
 As we covered in the last tutorial, sprites have a "angle" property which allows you to rotate it. Sprites also have (among other properties) an "x and a "y" property. These define its position on the canvas. The Bagel.js coordinate space looks like this: <br>
 ![Coordinate diagram](https://miro.medium.com/max/1668/1*o1I8eC5nQdyuAABzJYg3iQ.png)
 <br>
-Credit: https://medium.com/over-engineering/getting-started-with-drawing-on-the-android-canvas-621cf512f4c7
+[Credit](https://medium.com/over-engineering/getting-started-with-drawing-on-the-android-canvas-621cf512f4c7)
 <br>
 0,0 is the top left corner. The y value increases as you go down and the x increases as you go right.
 
