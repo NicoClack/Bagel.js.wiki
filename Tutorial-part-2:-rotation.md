@@ -7,6 +7,51 @@ _**Key point**: Functions are used a lot in Bagel.js. Make sure you know how to 
 The actual code itself is really simple. It's just "me.angle++;", where "me" is the first argument provided in the function. What this code does is rotate the sprite by changing its angle each frame. Its angle is accessed by "me.angle" and the "++" bit is a shortcut for increasing it by 1. This code is then equivalent to "me.angle = me.angle + 1;". If you put the shorter version in the curly brackets of the function, save and reload and you should see it slowly rotates.
 
 _**Key point**: Semicolons go on the end of most lines. They help the browser understand the code a bit. How often you use them sometimes varies from person to person but my rule is put a semicolon there if when you remove the new line in between that line and the next line and it doesn't run, it needs a semicolon._
-_**Tip:**: You can also increase variables by using this template: "<variableName> += <amount>;"_
+
+_**Tip**: You can also increase variables by using this template: "<variableName> += <amount>;"_
 
 And, that's it. Simple right? [Part 3](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-3:-moving)'s also quite easy.
+
+Code:
+```
+let game = Bagel.init({
+    id: "Game",
+    width: 800,
+    height: 450,
+    game: {
+        assets: {
+            imgs: [
+                {
+                    id: "Bagel",
+                    src: "assets/imgs/bagel.png"
+                }
+            ]
+        },
+        sprites: [
+            {
+                id: "Bagel",
+                img: "Bagel",
+                y: 0,
+                scripts: {
+                    init: [
+                        {
+                            code: null,
+                            stateToRun: "game"
+                        }
+                    ],
+                    main: [
+                        {
+                            code: me => {
+                                me.angle++;
+                                me.y++;
+                            },
+                            stateToRun: "game"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    state: "game"
+});
+```
