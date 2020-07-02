@@ -250,4 +250,5 @@ let game = Bagel.init({
     },
     state: "game"
 });
-``` 
+```
+(I also added in a few more constants to tidy up the code)
