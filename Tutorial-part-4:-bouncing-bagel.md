@@ -89,7 +89,7 @@ Loops let you run the same code multiple times, this has an obvious advantage: i
 
 # Fixing the glitch
 
-Ok, this is the last bit, I promise. Change the "me.move" line to only move the sprite 1 pixel. Then make a loop around main script code you've written so far. And that's it for this part of the tutorial, you might have noticed the direction it bounces is a little off but that's covered in the [next part](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-5/).
+Ok, this is the last bit, I promise. Change the "me.move" line to only move the sprite 1 pixel. Then make a loop around main script code you've written so far. And that's it for this part of the tutorial, you might have noticed the direction it bounces is a little off but that's covered in the [next part](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-5:-velocity-and-a-proper-bounce).
 
 Code:
 ```
