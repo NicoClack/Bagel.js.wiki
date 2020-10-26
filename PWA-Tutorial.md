@@ -8,11 +8,14 @@ If you try typing `Bagel.pwa.init();` into the console, you should get a whole b
 
 # Service worker
 The first warning is because there's no service worker. This is probably the best place to start. You can generate one using `Bagel.pwa.generate.worker` as the warning says. If you run that function, it should give you all the arguments you need to provide: "game", "icons" and "extraFiles". The first argument is your game object, you've probably called it "game". The next is the src of the folder that will contain your icons so probably something like "assets/imgs/icons/", note that the slash at the end is optional. Finally, the extraFiles is an array of srcs for things like your html file, your JavaScript file and your Bagel.js file. Any assets and plugins specified in your game are automatically added to the list of resources to cache but Bagel.js doesn't know about these files so you have to tell it. The code should look something like this:
-```Bagel.pwa.generate.worker(game, "assets/imgs/icons/", [
+```
+Bagel.pwa.generate.worker(game, "assets/imgs/icons/", [
     "/Mincecraft-PWA/",
     "assets/scripts/main.js",
     "assets/scripts/bagel.js"
-]);```
+]);
+```
+
 One thing to note is that the srcs are correct for how it'll be on proper website but not on the test server. However, service workers are disabled in debug mode anyway. More on that later.
 
 If you follow the instructions given after running it, making sure to save the code you wrote for future use, you should end up with some code like this:
