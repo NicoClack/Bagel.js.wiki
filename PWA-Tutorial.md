@@ -71,6 +71,6 @@ Finally, you can disable debug mode by setting "debug" to false. Debug mode shou
 
 
 # A few things to note
-And that's it. You'll need to generate a new service worker and update every time you update your game. Do this in the same way but set the 3rd argument to the contents of the versions file and make sure the version name is unique to that version. If you did it properly, the version number will increase by 1 each time (you'll need to set it to what Bagel.js says to set it to though).
+And that's it. You'll need to generate a new service worker (unless you haven't added any new files) and update every time you update your game. Do this in the same way but set the 3rd argument to the contents of the versions file and make sure the version name is unique to that version. If you did it properly, the version number will increase by 1 each time (you'll need to set it to what Bagel.js says to set it to though).
 
 Hopefully that wasn't too complicated, it should be much easier next time when you know what you're doing. Enjoy your shiny new PWA!
