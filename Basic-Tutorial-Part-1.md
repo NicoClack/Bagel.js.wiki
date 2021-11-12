@@ -1,5 +1,7 @@
-# Basic JavaScript setup
-Ok, so first you'll need the usual stuff: a text editor and a http server for your project folder.
+# Standard web development setup
+Feel free to do this your own way if you've done this before.
+
+Usually for web development you'll want an IDE and a local server. But for the purpose of this tutorial, 
 Atom's a good IDE if you don't have a paid one, but notepad or just a plain text editor will also work but might be slower to program in.
 
 Then make a folder for the project somewhere where you can access it.
