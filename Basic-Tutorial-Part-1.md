@@ -1,47 +1,54 @@
 # Standard web development setup
-Feel free to do this your own way if you've done this before.
+***
+**More experienced web developers**: Feel free to do this your own way if you've done this before. Just **avoid** using **Safari** due to weird Audio behaviour in Bagel.js when using it. You can probably also skip reading any boxes that say "Basic Important". 
+***
+<br>
 
-Usually for web development you'll want an IDE and a local server. But for the purpose of this tutorial, 
-Atom's a good IDE if you don't have a paid one, but notepad or just a plain text editor will also work but might be slower to program in.
+Usually for web development you'll want an IDE and a local server. But for the purpose of this tutorial, just a plain text editor (e.g notepad/notepad++ but **not** Word) is enough (although I'd recommend using an IDE such as VS Code or Atom to make development easier).
 
-Then make a folder for the project somewhere where you can access it.
+Then make a folder for the project somewhere where you can access it. e.g the files might go in Documents/JS/BagelJS_Tutorial (avoid using spaces in the folder and parent folder names as they can create issues when programming)
 
-For the server, if you've got [Python](https://www.python.org/) installed, you can just enter your project directory by typing "cd" into a bash terminal, followed by a space and then dragging the project folder onto the window. This will complete the path. Then press enter. Now that you're in the folder, you can use `python -m SimpleHTTPServer` to start a server. Then just put the URL it outputs into your browser and press enter. (you'll probably get a file browser type thing, but there won't be any files as you haven't made any yet) Note: You can only access this on the computer that's hosting it.
+For this tutorial, I recommend using Chrome* with Firefox in a close second. Safari is potentially an option but has weird audio behaviour so sound won't work properly. And the game won't even run in Internet Explorer 11 because it's 8 years old at this point and it was even behind the standards then.
 
-Alternatively, you can use [Node.js](https://nodejs.org/en/) to host a server on your LAN. Put `npm install --global http-server` into a Bash terminal (assuming you've got Node installed first) (not needed if you've already installed http-server). Then type "http-server" followed by a space and then drag the folder onto the terminal window. Press enter and it should be running. Copy and paste (might need to use shift+ctrl+c in the terminal) the URL it outputted into the browser and you should see a file explorer type thing but without any files.
+*Or another Chromium based browser. i.e Edge, Brave or Opera.
+<br>
+<br>
 
-You can stop both of these servers by going back to the terminal and pressing ctrl+c.
+***
+**Key Point**: Safari and particularly IE are bad.
+***
 
-The browser you use doesn't really matter, some features might not work in browsers other than chrome (it also runs best in chrome) (or chromium based browsers). Just make sure you're using an up-to-date browser and you're not using Internet Explorer! (argh)
 
-# Downloading Bagel.js
-
-In the root directory of this repository (on GitHub), there are two files: "bagel.js" and "bagel.min.js", min.js is smaller but has the downside of being really hard to understand. Most of the time, you'll probably want this file. You can download it by either by clicking on the file, clicking "Raw" and then right clicking and choosing "Save As...". You can also clone or download the whole repository and do it that way.
-
-The file needs to be within the project folder in order for the website to be able to access it. I suggest making a folder called "assets" in your project folder and then making another in that folder called "scripts" and putting the file in there. Just remember where it is.
+If you're using Windows 10, you'll need to enable file extensions. Open file explorer and click on the view tab at the top, on the right there'll be 3 checkboxes, enable the one that says "File name extensions".
 
 # index.html
+***
+**_Advanced_ Summary**: Create an index.html file with "asset/scripts/bagel.min.js" as an external script followed by your own script, either inline or external.
+***
+<br>
 
-Next you need the main file: the index.html file. Open the folder in your text editor (if it supports it) and make a file called "index.html" and put it in the root of your project folder. The extension is important as otherwise it won't work properly. Some operating systems hide extensions so it might actually be called "index.html.txt" if it's not working so be careful. It doesn't have to be called index but you won't have to type the file name into the URL if you call it this.
 
-It now needs some HTML but most of the time this will be fine for Bagel.js projects:
-```
+Next create a file called "index.html" and make sure that the extension is correct. So it's not "index.html **.txt** " or just "index" as these won't be read correctly by the browser.
+
+<br>
+
+***
+**Explanation**: As the browser can't open folders as they aren't HTML files, basic website servers will send the index.html file located in that folder instead of the folder itself so the browser can understand it. This doesn't matter for this tutorial as we're opening the file directly but this will make it easier to host it properly if you decide to do that.
+***
+
+<br>
+
+You don't need to understand this file too much as it's mostly the same for every Bagel.js game. So open the file and copy and paste this in:
+```html
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
     <head>
         <meta charset="utf-8">
-        <meta name="description" content="
-|good practice, a brief description of what this page is. Used in search engines|
-        ">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>
-|good practice, the text that should display on its browser tab|
-        </title>
+        <title>Hello World</title>
     </head>
     <body>
-        <script src="
-|required, the src of the Bagel.js file|
-        " type="text/javascript"></script>
+        <script src="asset/scripts/bagel.min.js" type="text/javascript"></script>
         <script type="text/javascript">
             // This is where your code will go
         </script>
@@ -49,13 +56,50 @@ It now needs some HTML but most of the time this will be fine for Bagel.js proje
 </html>
 ```
 
-Each bit with the pipe characters ("|") should be or must be filled in as described by them. If you don't want to fill in an optional one, delete that line, the line before and the line after it. You should also delete the new lines between the line above and below if you're filling it in.
+If you double click the HTML file now, it should open in the browser. 
 
-_**Key point**: an src is a relative path. Think of it as which folders you have to click on in order to get to the file and, in the case of the index.html file, starting at the root directory. Most of the time, the code src will be "assets/scripts/bagel.min.js". "../" can also be used to move back a directory but it won't allow you to access a file outside the root directory._
+***
+**_Basic_ Important**: Make sure it opened in one of the recommended browsers. If it didn't, make sure the browser is installed and opened, then drag the file into the URL bar and press enter.
+***
 
-_**Key point**: quotation marks are used both in JavaScript and HTML (also css). You can use either double or single quotes, just make sure to end with the same one as what you started with. Apostrophes are the same character as a single quote so they can sometimes mess up your strings of text. You can also put a backslash "\" before a quotation mark to stop the browser from ending your string. (this is called escaping). Everything you need to fill out in this template is a string and quotation marks are already provided._
+If you look at the tab name, you should see it's called "Hello World". Try changing this by replacing the "Hello World" part in this line:
 
-If you refresh your page once you've saved the file. It should now be completely blank. Your title will show up on the tab though if you chose to fill it in.
+```html
+<title>Hello World</title>
+```
+
+e.g replace it with
+```html
+<title>My Epic Bagel.js Game /s</title>
+```
+
+<br>
+
+***
+**Explaination**: HTML uses something known as tags, the name of the tag is the first word between the greater than and less than symbols. The next words are options (known as arguments in programming), these are followed by an equals and the value (usually contained within quotes).
+
+e.g
+
+```html
+<script src="asset/scripts/bagel.min.js" type="text/javascript"></script>
+```
+
+This is a "script" tag with 2 arguments: "src" and "type". src is an abbreviation for source and means a JavaScript file in this case (more on that in a minute) and is set to "asset/scripts/bagel.min.js". The type is technically optional but tells the browser that it's a JavaScript file.
+***
+
+<br>
+
+If you save the file in your text editor and refresh in your browser, you should see the tab title update.
+
+# Downloading Bagel.js
+
+If you right click on the page and choose "Inspect", then click on the "Console" tab of what came up, you should see an error which says something like "Failed to load resource: net::ERR_FILE_NOT_FOUND", this is because the HTML is trying to access Bagel.js without it being downloaded first. So let's fix that...
+
+As of November 2021, the best version to use can be downloaded <a download href="https://raw.githubusercontent.com/hedgehog125/Bagel.js/dcdf9d2a44b2a6731004837f8d11511f2533a93e/bagel.min.js">here</a>. It's actually more stable than the main branch due to there being many bug fixes, but some features aren't finished like the WebGL renderer. Otherwise versions can be found in assets -> scripts in the repository.
+
+In your project folder you've made, create a folder called "assets" and another folder in that called "scripts" and save the file here. Make sure it's called "bagel.min.js" and doesn't have a .txt or any other unwanted extensions.
+
+If you refresh the page, you should see the error disappear.
 
 # The JavaScript
 
@@ -187,4 +231,4 @@ let game = Bagel.init({
 
 There was a lot in this first tutorial. Hopefully it wasn't too much. Don't worry though because it gets much simpler later once you know your objects and arrays properly. [Part 2](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-2:-rotation) is also much shorter as making the image rotate doesn't take much more code.
 
-_**Note**: if you're making a bigger project, it's a good idea to put your JavaScript in a separate file to the index.html file to make things clearer. You can do this by making a file with a ".js" ending in "assets/scripts/". "main.js" or "index.js" is a good name. You can then link it in the HTML in the same way as Bagel.js is imported. Just copy that line and change the src to the src of your main file._
+_**Note**: if you're making a bigger project, it's a good idea to put your JavaScript in a separate file to the index.html file to make things clearer. You can do this by making a file with a ".js" ending in "assets/scripts/". "main.js" or "index.js" is a good name. You can then link it in the HTML in the same way as Bagel.js is imported. Just copy that line and change the src to the src of your main file.
