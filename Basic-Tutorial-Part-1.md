@@ -23,7 +23,7 @@ If you're using Windows 10, you'll need to enable file extensions. Open file exp
 
 # index.html
 ***
-**_Advanced_ Summary**: Create an index.html file with "asset/scripts/bagel.min.js" as an external script followed by your own script, either inline or external.
+**_Advanced_ Summary**: Create an index.html file with "assets/scripts/bagel.min.js" as an external script followed by your own script, either inline or external.
 ***
 <br>
 
@@ -48,7 +48,7 @@ You don't need to understand this file too much as it's mostly the same for ever
         <title>Hello World</title>
     </head>
     <body>
-        <script src="asset/scripts/bagel.min.js" type="text/javascript"></script>
+        <script src="assets/scripts/bagel.min.js" type="text/javascript"></script>
         <script type="text/javascript">
             // This is where your code will go
         </script>
@@ -76,15 +76,15 @@ e.g replace it with
 <br>
 
 ***
-**Explaination**: HTML uses something known as tags, the name of the tag is the first word between the greater than and less than symbols. The next words are options (known as arguments in programming), these are followed by an equals and the value (usually contained within quotes).
+**Explaination**: HTML uses something known as tags, the name of the tag is the first word between the greater than and less than symbols. The next words are options (known as arguments in programming), these are followed by an equals and the value (usually contained within quotes). Most tags can contain things so will end with "</the tag name>", whatever is in between the opening and closing tags also affects the result of the tag, similar to an argument.
 
 e.g
 
 ```html
-<script src="asset/scripts/bagel.min.js" type="text/javascript"></script>
+<script src="assets/scripts/bagel.min.js" type="text/javascript"></script>
 ```
 
-This is a "script" tag with 2 arguments: "src" and "type". src is an abbreviation for source and means a JavaScript file in this case (more on that in a minute) and is set to "asset/scripts/bagel.min.js". The type is technically optional but tells the browser that it's a JavaScript file.
+This is a "script" tag with 2 arguments: "src" and "type". src is an abbreviation for source and means a JavaScript file in this case (more on that in a minute) and is set to "assets/scripts/bagel.min.js". The type is technically optional but tells the browser that it's a JavaScript file. It doesn't have any contents and "</script>" is the closing tag.
 ***
 
 <br>
@@ -95,9 +95,9 @@ If you save the file in your text editor and refresh in your browser, you should
 
 If you right click on the page and choose "Inspect", then click on the "Console" tab of what came up, you should see an error which says something like "Failed to load resource: net::ERR_FILE_NOT_FOUND", this is because the HTML is trying to access Bagel.js without it being downloaded first. So let's fix that...
 
-As of November 2021, the best version to use can be downloaded <a download href="https://raw.githubusercontent.com/hedgehog125/Bagel.js/dcdf9d2a44b2a6731004837f8d11511f2533a93e/bagel.min.js">here</a>. It's actually more stable than the main branch due to there being many bug fixes, but some features aren't finished like the WebGL renderer. Otherwise versions can be found in assets -> scripts in the repository.
+As of November 2021, the best version to use can be downloaded <a href="https://raw.githubusercontent.com/hedgehog125/Bagel.js/dcdf9d2a44b2a6731004837f8d11511f2533a93e/bagel.min.js">here</a>. It's actually more stable than the main branch due to there being many bug fixes, but some features aren't finished like the WebGL renderer. Otherwise versions can be found in assets -> scripts in the repository.
 
-In your project folder you've made, create a folder called "assets" and another folder in that called "scripts" and save the file here. Make sure it's called "bagel.min.js" and doesn't have a .txt or any other unwanted extensions.
+In your project folder you've made, create a folder called "assets" and another folder in that called "scripts" and save the file here. Do this by clicking the link, then right clicking on a blank area on the new page (so it doesn't highlight) and choosing "Save As...". Make sure it's called "bagel.min.js" and doesn't have a .txt or any other unwanted extensions.
 
 If you refresh the page, you should see the error disappear.
 
@@ -105,24 +105,43 @@ If you refresh the page, you should see the error disappear.
 
 Finally, to make something appear on the screen, find an image online (there are some in this repository in "assets/imgs/") and save it in a new folder in "assets" called "imgs". This is where you should store all your images for this project.
 
-You now need to tell Bagel.js to use the file. To do this, you need to make a game. You can have multiple games on the same page if you like. This is done using `Bagel.init();` If you replace the bit of code near the bottom of your index.html file where it says "// This is where your code will go" with that and you save and refresh, still nothing will happen. Open the console however, either by using your browser's shortcut or right clicking on the page, choosing "Inspect" or "Inspect Element" and clicking on "Console" on the window that came up. There should be an error.
+You now need to tell Bagel.js to use the file. To do this, you need to make a game. This is done using `Bagel.init();` If you replace the bit of code near the bottom of your index.html file where it says "// This is where your code will go" with that and you save and refresh, you should get an error in the console.
 
-_**Key point**: Bagel.js usually gives helpful errors. If you can't be bothered to read the documentation, putting something invalid in will usually provide some help._
+***
+**Key point**: The contents of this script tag is the main thing you'll be changing throughout this tutorial.
+***
 
-_**Key point**: "Bagel" is the prefix for most of Bagel.js' functions. (games also have functions as well as sprites)_
+<br>
+
+***
+**Key point**: Bagel.js usually gives helpful errors. If you don't want to read a Stack Overflow answ... I mean read the documentation, putting something invalid in will usually provide some help. (not that there are any Stack Overflow answers for Bagel.js)
+***
+
+<br>
+
+***
+**Key point**: Most of the time when you want to tell Bagel.js to do something, you'll start the code with the prefix "Bagel.", "game." or "<insert sprite object here>."
+***
+
+<br>
 
 If you look at the error, you should see the problem: you're supposed to provide an object instead of not providing anything as an argument. If you put "{}" between the brackets and reload, there should be a different error.
 
-_**Key point**: the things between the brackets of a function are the arguments, these are separated by commas. e.g `console.log("Hello world!");` provides console.log with one argument: the string "Hello world!". If you run this by putting it in your code or by putting it into the console and pressing enter, you'll see that string in the console. This is useful for debugging (fixing problems in your code)._
+***
+**_Basic_ Explanation**: the things between the brackets of a function are the arguments, similar to HTML arguments except they are specified in an order rather than by name and they are separated by commas. e.g `console.log("Hello world!");` provides console.log with one argument: the text (known as a string) "Hello world!". This is also useful for debugging as it lets you easily output information from your program to your browser console.
+***
 
-_**Key point**: "{}" is an empty object. An object is essentially the same thing as a dictionary (objects are a bit more general apparently), and a dictionary is a good way to think of them. A dictionary contains words (which are known as keys in programming) and each word has some information about it. Objects in JavaScript are defined using JSON but they can also contain JavaScript. For example, a simple object looks like this:_
+<br>
+
+***
+**_Basic_ Explanation**: "{}" is an empty object. An object is essentially the same thing as a dictionary, and a real life dictionary is a good way to think of them: a dictionary contains words (known as keys in programming in this context) and each word has some information about it (a value). Objects in JavaScript are defined using something known as JSON but they can also contain JavaScript. For example, a simple object looks like this:
 ```
 {
     foo: 42
 }
 ```
 
-Where the item "foo" of the object is 42. Having newlines and indentation is optional but makes your code much clearer. (you can use tabs or spaces, just be consistent) Here's a second example:
+Where the item "foo" of the object is 42. Having newlines and spaces (indentation) outside of quotes is optional but makes your code much clearer. (you can use tabs or spaces, just be consistent) Here's a second example:
 ```
 {
     foo: 42,
@@ -130,11 +149,16 @@ Where the item "foo" of the object is 42. Having newlines and indentation is opt
 }
 ```
 
-Anyway, the game needs an id. This allows you to target it, although most of the time the game variable is used. "Game" will work just fine. If you add that by putting 'id: "Game"' within the "{}" then you'll get yet another different error! As Bagel.js says in the error, there are 3 more required arguments: "state", "width" and "height". State is used for dividing the game up into separate states, e.g the menu and the game itself. Width is the width of the coordinate space but isn't the resolution Bagel.js renders at (you don't need to worry about this) and the same goes for height. If you set the state to "game", the width to 800 (this is a number so it doesn't go in quotes) and the height to 450. Then save and reload and there's nothing. But there's also no error!
+Where "hmm" is some text (string) and has the value "hmm".
+***
+
+<br>
+
+The error says the game needs an id. This is rarely used so it doesn't matter too much. "Game" will work just fine. If you add that by putting `id: "Game"` within the "{}" then you'll get yet another different error! As Bagel.js says in the error, there are 3 more required arguments: "state", "width" and "height". State is used for dividing the game up into separate states, e.g the menu and the game itself. Width is the width of the coordinate space (to do with how things are positioned) and the same goes for height. If you set the state to "game", the width to 800 (this is a number so it doesn't go in quotes) and the height to 450. Then save and reload and there's nothing. But there's also no error!
 
 **The code**:
 
-```
+```js
 Bagel.init({
     id: "Game",
     width: 800,
@@ -143,15 +167,19 @@ Bagel.init({
 });
 ```
 
-_**Key point**: numbers don't go in quotes. Only strings do. There's also a difference between "42" and 42. The first is a string and the second is a number, although JavaScript will sometimes convert them for you._
+***
+**Key point**: numbers don't go in quotes. Only strings do. There's also a difference between "42" and 42. The first is a string and the second is a number. This can create headaches if you're not careful as JavaScript lets you use them somewhat interchangeably. However, Bagel.js requires you use the correct one for its arguments which will hopefully make it less confusing, if creating more errors.
+***
 
-So, to finish up part 1, we need to create a sprite. Sprites are really important in Bagel.js as they're a simple way to display images. They (along with most things) are created in the "game" argument (although there's also another, more complicated way which I won't mention yet). If you want to be able to see the sprite, it needs an image. Images can be added in Game.game.assets.imgs. So create an object with the key "game". In the object, you can then put another object called "assets" and one more in that object called "imgs". It should be an array, which are made using an opening and closing square bracket, a bit like objects.
+So, to finish up part 1, we need to create a sprite. Sprites are really important in Bagel.js as they're a simple way to display images. They (along with most things) are created in the "game" argument. If you want to be able to see the sprite, it needs an image. Images can be added in Game.game.assets.imgs. So create an object with the key "game". In the object, you can then put another object called "assets" and one more in that object called "imgs". It should be an array, which are made using an opening and closing square bracket, a bit like objects.
 
-_**Key point**: Arrays can also be called lists (there's some slight differences between the two though). They contain items in an order. These items can be anything, including other arrays. Having arrays within arrays is called nesting. Square brackets are used to make arrays._
+***
+**Key point**: Arrays can also be called lists (there are some technical differences but they're similar). They contain items in an order. Like the values in objects, these items can be anything, including other arrays. Having arrays within arrays is called nesting. In JavaScript, square brackets are used to make arrays.
+***
 
 Your code should look like this:
 
-```
+```js
 Bagel.init({
     id: "Game",
     width: 800,
@@ -165,9 +193,9 @@ Bagel.init({
 });
 ```
 
-Now we need to make an asset. It's going to be an image so it goes inside the square brackets (in Game.game.assets.imgs). Different assets sometimes take different arguments but every asset needs at least an "id" and a "src" (images only need these actually). "id" is short for identification, because that's what they do, they let you identify a particular asset so you can use it. They can also be considered a name but each id can only be used once (it has to be unique).
+Now we need to make an asset. It's going to be an image so it goes inside the square brackets (in Game.game.assets.imgs). Different assets sometimes take different arguments but every asset needs at least an "id" and a "src". "id" is short for identification, because that's what they do, they let you identify a particular asset so you can use it. They can also be considered a name but each id can only be used once (it has to be unique). The "src" is the same sort of thing as in the HTML earlier but this time it's referring to an image.
 
-Assets are an object so that's the curly brackets "{}" again. Put a new line in between them to keep things tidy. Then give it an id and an src. Set the id to something related to what the image is (generally in programming you avoid spaces in ids so use underscores or camel case (itLooksLikeThis)). The src is then the src of the image file that you created earlier.
+Assets are defined using an object again, so put "{}" in between the "[]" after "images: ". Put a new line in between them to keep things tidy. Then give it an id and an src. Set the id to something related to what the image is (you can use spaces here if you like). The src is then the src of the image file that you created earlier. e.g "assets/imgs/bagel.png". Make sure you include the file extension.
 
 Looks something like this, (your id and src may be different though):
 
@@ -190,9 +218,13 @@ Bagel.init({
 });
 ```
 
-Now you've got an asset, you can create a sprite that uses it. They're created in Game.game.sprites. It's an array so "[]", then put a new line in between them and create an object in the array ("{}"). Give it an id and set the "img" argument to the id of the image you just added. If you save and reload, it should still just be a blank screen. If you put "let game = " before Bagel.init (on the same line) and save and reload. If you put "game.game.sprites[0]" you should get an object displayed in the console, that means the sprite exists. So what's going on? Why isn't it visible? The answer is game states. If a sprite doesn't have an init script for the current game state, it will hide as it means it's inactive in that state. This can be fixed by creating an init script.
+Now you've got an asset, you can create a sprite that uses it. They're created in Game.game.sprites. It's an array so "[]", then put a new line in between them and create an object in the array with "{}". Give it an id and set the "img" argument to the id of the image you just added (in quotes). If you save and reload, it should still just be a blank screen. If you put "let game = " before Bagel.init (on the same line) and save and reload. If you put "game.game.sprites[0]" you should get an object displayed in the console, that means the sprite exists. So what's going on? Why isn't it visible? The answer is game states. If a sprite doesn't have an init script for the current game state, it will hide as it means it's inactive in that state. This can be fixed by creating an init script.
 
-In the sprite, add an object called "scripts" with a property called "init" which is an array. Create an object in that with code being set to "null" (not a string so no quotation marks, in JavaScript it means there's no data for something). "stateToRun" should then be set to the initial game state (in Game.state). This means the script will run when the game starts but it won't run any JavaScript because the code is set to null. It will however, show the sprite, which is what we want. Do one last save and reload for part 1 and if you've done everything right, you should see your image in the centre of the screen.
+***
+**Explanation**: Scripts are primarily used by sprites in Bagel.js. They allow you to run code in specific situations like when that state is switched to an "init" script or every frame with "main". They both contain a "stateToRun" argument and will only ever run when when the game's state matches it.
+***
+
+In the sprite, add an object called "scripts" with a property called "init" which is an array. Create an object in that with code being set to "null" (not a string so no quotation marks, it essentially means "nothing"). "stateToRun" should then be set to the initial game state (in Game.state). This means the script will run when the game starts but it won't run any JavaScript because the code is set to null. It will however, show the sprite, which is what we want. Do one last save and reload for part 1 and if you've done everything right, you should see your image in the centre of the screen.
 
 **Completed code**:
 
@@ -229,6 +261,8 @@ let game = Bagel.init({
 
 # Summary
 
-There was a lot in this first tutorial. Hopefully it wasn't too much. Don't worry though because it gets much simpler later once you know your objects and arrays properly. [Part 2](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-2:-rotation) is also much shorter as making the image rotate doesn't take much more code.
+There was a lot in this first tutorial. Hopefully it wasn't too much. Don't worry though because a lot of these concepts are reused in later parts. [Part 2](https://github.com/hedgehog125/Bagel.js/wiki/Tutorial-part-2:-rotation) is also much shorter as making the image rotate doesn't take much more code.
 
-_**Note**: if you're making a bigger project, it's a good idea to put your JavaScript in a separate file to the index.html file to make things clearer. You can do this by making a file with a ".js" ending in "assets/scripts/". "main.js" or "index.js" is a good name. You can then link it in the HTML in the same way as Bagel.js is imported. Just copy that line and change the src to the src of your main file.
+***
+**_Basic_ tip**: if you're making a bigger project, it's a good idea to put your JavaScript in a separate file to the index.html file to make things clearer. You can do this by making a file with a ".js" ending in "assets/scripts/". "main.js" or "index.js" is a good name. You can then link it in the HTML in the same way as Bagel.js is imported. Just copy that line and change the src to the path of your main file.
+***
